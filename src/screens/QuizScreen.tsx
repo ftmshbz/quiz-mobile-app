@@ -5,7 +5,7 @@ import { Category, Option } from '../types';
 
 type Props = {
   category: Category;
-  onFinish: (score: number, total: number) => void;
+  onFinish: (score: number, total: number, wrong: number) => void;
   onBack: () => void;
 };
 
@@ -13,6 +13,7 @@ export function QuizScreen({ category, onFinish, onBack }: Props) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<Option | null>(null);
   const [score, setScore] = useState(0);
+  const [wrong, setWrong] = useState(0);
 
   const question = category.questions[index];
   const total = category.questions.length;
@@ -22,7 +23,11 @@ export function QuizScreen({ category, onFinish, onBack }: Props) {
   const handleSelect = (option: Option) => {
     if (locked) return;
     setSelected(option);
-    if (option.isCorrect) setScore((s) => s + 1);
+    if (option.isCorrect) {
+      setScore((s) => s + 1);
+    } else {
+      setWrong((w) => w + 1);
+    }
   };
 
   const handleNext = () => {
@@ -30,7 +35,7 @@ export function QuizScreen({ category, onFinish, onBack }: Props) {
       setIndex((i) => i + 1);
       setSelected(null);
     } else {
-      onFinish(score, total);
+      onFinish(score, total, wrong);
     }
   };
 
@@ -45,6 +50,10 @@ export function QuizScreen({ category, onFinish, onBack }: Props) {
         </View>
 
         <Text style={styles.category}>{category.icon} {category.name}</Text>
+        <View style={styles.metaRow}>
+          <Text style={styles.meta}>Doğru: {score}</Text>
+          <Text style={[styles.meta, wrong > 3 && styles.metaWarn]}>Yanlış: {wrong}</Text>
+        </View>
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { width: `${progress}%` }]} />
         </View>
@@ -64,7 +73,7 @@ export function QuizScreen({ category, onFinish, onBack }: Props) {
 
         {locked && (
           <Pressable style={styles.nextBtn} onPress={handleNext}>
-            <Text style={styles.nextText}>{index + 1 < total ? 'Sonraki Soru' : 'Sonucu Gor'}</Text>
+            <Text style={styles.nextText}>{index + 1 < total ? 'Sonraki Soru' : 'Sonucu Gör'}</Text>
           </Pressable>
         )}
       </View>
@@ -78,7 +87,10 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   back: { color: '#2563EB', fontSize: 14, fontWeight: '600' },
   counter: { color: '#64748B', fontSize: 14, fontWeight: '600' },
-  category: { fontSize: 16, fontWeight: '700', color: '#0F172A', marginBottom: 10 },
+  category: { fontSize: 16, fontWeight: '700', color: '#0F172A', marginBottom: 6 },
+  metaRow: { flexDirection: 'row', gap: 16, marginBottom: 10 },
+  meta: { fontSize: 13, color: '#475569', fontWeight: '600' },
+  metaWarn: { color: '#DC2626' },
   progressTrack: { height: 8, backgroundColor: '#E2E8F0', borderRadius: 99, overflow: 'hidden', marginBottom: 18 },
   progressFill: { height: '100%', backgroundColor: '#0F766E' },
   card: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
