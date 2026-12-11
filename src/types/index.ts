@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from 'react-native';
+
 export type Option = {
   id: string;
   text: string;
@@ -16,6 +18,7 @@ export type Category = {
   name: string;
   description: string;
   icon: string;
+  iconImage?: ImageSourcePropType;
   questions: Question[];
 };
 

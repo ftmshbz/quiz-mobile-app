@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Category } from '../types';
+import { CategoryIcon } from './CategoryIcon';
 
 type Props = {
   category: Category;
@@ -10,7 +11,9 @@ type Props = {
 export function CategoryCard({ category, onPress }: Props) {
   return (
     <Pressable style={({ pressed }) => [styles.card, pressed && styles.pressed]} onPress={() => onPress(category)}>
-      <Text style={styles.icon}>{category.icon}</Text>
+      <View style={styles.icon}>
+        <CategoryIcon category={category} size={32} />
+      </View>
       <View style={styles.body}>
         <Text style={styles.name}>{category.name}</Text>
         <Text style={styles.desc}>{category.description}</Text>
@@ -35,7 +38,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   pressed: { opacity: 0.85 },
-  icon: { fontSize: 32, marginRight: 14 },
+  icon: { width: 32, height: 32, marginRight: 14, alignItems: 'center', justifyContent: 'center' },
   body: { flex: 1 },
   name: { fontSize: 18, fontWeight: '700', color: '#1E293B' },
   desc: { fontSize: 13, color: '#64748B', marginTop: 2 },
